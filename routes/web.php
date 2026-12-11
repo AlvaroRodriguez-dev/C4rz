@@ -50,6 +50,7 @@ Route::middleware(['auth', 'permission:indicadores.ocs'])->prefix('indicadores')
     Route::get('/', [IndicadoresController::class, 'index'])->name('index');
     Route::get('/importar', [IndicadoresController::class, 'create'])->name('create');
     Route::post('/importar', [IndicadoresController::class, 'store'])->name('store');
+    Route::get('/{importacion}/detalle-indicador', [IndicadoresController::class, 'detalleIndicador'])->name('detalle-indicador');
     Route::get('/{importacion}', [IndicadoresController::class, 'show'])->name('show');
 });
 Route::get('/dashboard', [DashboardController::class, 'index'])->middleware(['auth', 'verified'])->name('dashboard');
